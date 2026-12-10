@@ -37,6 +37,16 @@
       color: #1b4332;
     }
 
+    @font-face {
+      font-family: 'Frutiger 45';
+      src: local('Frutiger 45 Light'), local('Frutiger-Light'), local('Frutiger 45'), local('Frutiger LT 45 Light'), local('Frutiger');
+      font-weight: 300 400;
+      font-style: normal;
+    }
+    .print-frutiger, .print-frutiger * {
+      font-family: 'Frutiger 45', 'Frutiger 45 Light', 'Frutiger LT 45 Light', 'Frutiger', 'Myriad Pro', 'Segoe UI', Arial, sans-serif !important;
+    }
+
     /* A4 Paper Simulation on Screen */
     .a4-sheet-landscape {
       width: 297mm;
@@ -2401,11 +2411,11 @@
       const signRightRole = (document.getElementById("signRightRole")?.value || "Pelaksana").trim();
 
       const leftNameDisplay = signLeftName
-        ? `<div style="text-decoration: underline; text-underline-offset: 3px; color: #0f172a;">${signLeftName}</div>`
+        ? `<div style="font-weight: 400 !important; text-decoration: underline; text-underline-offset: 3px; color: #0f172a;">${signLeftName}</div>`
         : `<div style="color: #64748b; letter-spacing: 1px;">................................................</div>`;
 
       const rightNameDisplay = signRightName
-        ? `<div style="text-decoration: underline; text-underline-offset: 3px; color: #0f172a;">${signRightName}</div>`
+        ? `<div style="font-weight: 400 !important; text-decoration: underline; text-underline-offset: 3px; color: #0f172a;">${signRightName}</div>`
         : `<div style="color: #64748b; letter-spacing: 1px;">................................................</div>`;
 
       const signBlock = showSign ? `
@@ -2458,7 +2468,7 @@
             const totB = evOdo.reduce((s, x) => s + (Number(x.biaya) || 0), 0);
 
             html += `
-              <div class="${sheetClass} text-slate-900">
+              <div class="${sheetClass} print-frutiger text-slate-900">
                 <div style="text-align: center; margin-bottom: 14px; color: #0f172a;">
                   <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;">${odoLine1}</div>
                   <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 2px;">${odoLine2}</div>
@@ -2529,7 +2539,7 @@
             const totLit = evBbm.reduce((s, x) => s + (Number(x.liter) || 0), 0);
 
             html += `
-              <div class="${sheetClass} text-slate-900">
+              <div class="${sheetClass} print-frutiger text-slate-900">
                 <div style="text-align: center; margin-bottom: 14px; color: #0f172a;">
                   <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;">${hdrLine1}</div>
                   <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 2px;">${hdrLine2}</div>
@@ -2586,7 +2596,7 @@
             const totTarif = evTol.reduce((s, x) => s + (Number(x.tarif) || 0), 0);
 
             html += `
-              <div class="${sheetClass} text-slate-900">
+              <div class="${sheetClass} print-frutiger text-slate-900">
                 <div style="text-align: center; margin-bottom: 14px; color: #0f172a;">
                   <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;">${hdrLine1}</div>
                   <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 2px;">${tolLine2}</div>
